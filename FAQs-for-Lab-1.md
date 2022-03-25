@@ -8,7 +8,7 @@
 
 但是，21.0 也是不行的，因为它需要 Microsoft Visual C++ 14.0 以上版本的编译器……
 
-所以这种情况下，建议的方式是使用 anaconda 或 miniconda，直接使用我们给出的 Windows-Env.yml 进行安装，命令为：
+所以这种情况下，建议的方式是使用 anaconda 或 miniconda，直接使用我们给出的 [Windows-Env.yml](https://github.com/ZJUEAI/class-issue/blob/main/Windows-Env.yml) 进行安装，命令为：
 
 ```powershell
 conda env create --file 到……的路径\Windows-Env.yml --name 环境名称
