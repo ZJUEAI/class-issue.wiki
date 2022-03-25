@@ -1,5 +1,21 @@
 # Lab 1 常见问题汇总
 
+## 环境配置：Jupyter-notebook Bad file descriptor 错误
+
+这个问题一般情况下是由 pyzmq 版本过高引起的。如果您的 Python 版本为 3.9.x 及以下，应该可以使用将 pyzmq 降级到 19.0.2 的方式解决问题；如果降级之后还不能成功，可以尝试将 Pillow 降级到 8.2.0；如果您的 Python 版本为 3.10.x 及以上，在降级 pyzmq 时应该会报两百多行的错误然后失败。这是因为 pyzmq 19.0.2 存在对 Windows 平台的适配问题。参考 pyzmq 官网上对 version 21.0 更新的说明：
+
+> Missing MSVCP140.dll in Python 3.9 wheels on Windows, causing vcruntime-redist package to be required to use the Python 3.9 wheels for pyzmq 20.0
+
+但是，21.0 也是不行的，因为它需要 Microsoft Visual C++ 14.0 以上版本的编译器……
+
+所以这种情况下，建议的方式是使用 anaconda 或 miniconda，直接使用我们给出的 Windows-Env.yml 进行安装，命令为：
+
+```powershell
+conda env create --file 到……的路径\Windows-Env.yml --name 环境名称
+```
+
+然后直接使用此虚拟环境中 Python 3.7.2 的内核进行实验。此虚拟环境中同时配置了以后的实验所需的包，应可用于以后所有实验。
+
 ## 关于异常处理：如何抛出异常？
 
 在 Python 中，`raise` 语句专门用于抛出异常（exception）。异常的意思是，程序遇到了设计者不愿意看到的情况，例如在 `Rational` 类初始化的时候分母为 0，就应该抛出一个 `ZeroDevisionError`，以提醒调用者这里出现了除零异常。如果要捕获这个异常，可以使用 `try` `except` `finally` 语句，例如：
